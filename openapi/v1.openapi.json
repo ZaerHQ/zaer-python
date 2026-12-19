@@ -11363,7 +11363,7 @@
      "report"
     ],
     "summary": "Issues",
-    "description": "The issues, worst first.",
+    "description": "The issues in the report's order: the counted ones first, worst first in each group.",
     "operationId": "report_issues_list",
     "security": [
      {
@@ -16022,7 +16022,7 @@
       }
      },
      "403": {
-      "description": "403 `wrong_door`: a token made for the MCP used on the API. 403 `browser_not_allowed`: a key, or a token of an app not marked for browser frames, with an `Origin`. 403 `permission_missing`: the key or connection lacks the permission.",
+      "description": "403 `wrong_door`: a token made for the MCP used on the API. 403 `browser_not_allowed`: a key, or a token of an app not marked for browser frames, with an `Origin`. 403 `permission_missing`: the key or connection lacks the permission. 403 `not_allowed`: the person's team role can't (a viewer starting a run).",
       "content": {
        "application/problem+json": {
         "schema": {
@@ -16035,6 +16035,9 @@
           },
           {
            "$ref": "#/components/schemas/PermissionMissingProblem"
+          },
+          {
+           "$ref": "#/components/schemas/NotAllowedProblem"
           }
          ]
         }
@@ -19438,6 +19441,12 @@
       "description": "A newer check still being tuned found it alone: treat it as a hint. Never in the score, the counts or the top issues; `note` says so.",
       "default": false
      },
+     "quick_check": {
+      "type": "boolean",
+      "title": "Quick Check",
+      "description": "It comes from the Quick check, Zaer's own walk before the visitors, on a page no visitor reached. Never in the counts or the top issues.",
+      "default": false
+     },
      "note": {
       "type": "string",
       "title": "Note"
@@ -21860,6 +21869,10 @@
       "type": "boolean",
       "title": "Own Button"
      },
+     "starts": {
+      "$ref": "#/components/schemas/StartPlace",
+      "description": "`in_app`: the app may start runs and checks itself, under \"A person must press Start\". `on_zaer`: every start happens on zaer.ai: a start answers 409 `person_must_start` with the page's link, and `person_pressed` never counts. `off`: this app may not make drafts or start runs and checks (403 `not_allowed`). Keys: always `in_app`."
+     },
      "last_used_at": {
       "anyOf": [
        {
@@ -21883,6 +21896,7 @@
      "must_press_start",
      "may_send_password",
      "own_button",
+     "starts",
      "last_used_at"
     ],
     "title": "MeCaller"
@@ -23647,7 +23661,7 @@
        }
       ],
       "title": "Top Issues",
-      "description": "At most 5, worst first. One run's read only, once it has a report: never in a list."
+      "description": "At most 5 of the counted issues, in the report's order. One run's read only, once it has a report: never in a list."
      },
      "wins": {
       "anyOf": [
@@ -24459,6 +24473,16 @@
      "max_price_cents"
     ],
     "title": "StartBody"
+   },
+   "StartPlace": {
+    "type": "string",
+    "enum": [
+     "in_app",
+     "on_zaer",
+     "off"
+    ],
+    "title": "StartPlace",
+    "description": "Where a caller's runs and checks start."
    },
    "StartedBy": {
     "type": "string",

@@ -74,8 +74,8 @@ class Run:
             report_url (str):
             warnings (list[str]):
             note (str):
-            top_issues (list[IssueBrief] | None | Unset): At most 5, worst first. One run's read only, once it has a report:
-                never in a list.
+            top_issues (list[IssueBrief] | None | Unset): At most 5 of the counted issues, in the report's order. One run's
+                read only, once it has a report: never in a list.
             wins (int | None | Unset): What worked: how many. One run's read only, as `top_issues`.
             design (Design | None | Unset): A design run's screens (kind design).
      """

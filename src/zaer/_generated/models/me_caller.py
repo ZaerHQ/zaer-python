@@ -10,6 +10,7 @@ from ..types import UNSET, Unset
 
 from ..models.caller_kind import CallerKind
 from ..models.permission import Permission
+from ..models.start_place import StartPlace
 from typing import cast
 import datetime
 
@@ -37,6 +38,7 @@ class MeCaller:
             must_press_start (bool): "A person must press Start": a start answers 409 `person_must_start`.
             may_send_password (bool): False: a test account's password is typed on zaer.ai, never sent.
             own_button (bool):
+            starts (StartPlace): Where a caller's runs and checks start.
             last_used_at (datetime.datetime | None):
      """
 
@@ -48,6 +50,7 @@ class MeCaller:
     must_press_start: bool
     may_send_password: bool
     own_button: bool
+    starts: StartPlace
     last_used_at: datetime.datetime | None
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -78,6 +81,8 @@ class MeCaller:
 
         own_button = self.own_button
 
+        starts = self.starts.value
+
         last_used_at: None | str
         if isinstance(self.last_used_at, datetime.datetime):
             last_used_at = self.last_used_at.isoformat()
@@ -96,6 +101,7 @@ class MeCaller:
             "must_press_start": must_press_start,
             "may_send_password": may_send_password,
             "own_button": own_button,
+            "starts": starts,
             "last_used_at": last_used_at,
         })
 
@@ -137,6 +143,11 @@ class MeCaller:
 
         own_button = d.pop("own_button")
 
+        starts = StartPlace(d.pop("starts"))
+
+
+
+
         def _parse_last_used_at(data: object) -> datetime.datetime | None:
             if data is None:
                 return data
@@ -164,6 +175,7 @@ class MeCaller:
             must_press_start=must_press_start,
             may_send_password=may_send_password,
             own_button=own_button,
+            starts=starts,
             last_used_at=last_used_at,
         )
 

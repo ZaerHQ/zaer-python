@@ -243,6 +243,7 @@ from .site_not_allowed_problem import SiteNotAllowedProblem
 from .site_private_problem import SitePrivateProblem
 from .site_unreachable_problem import SiteUnreachableProblem
 from .start_body import StartBody
+from .start_place import StartPlace
 from .started_by import StartedBy
 from .step import Step
 from .step_action import StepAction
@@ -557,6 +558,7 @@ __all__ = (
     "SiteUnreachableProblem",
     "StartBody",
     "StartedBy",
+    "StartPlace",
     "Step",
     "StepAction",
     "StepFeelingsType0",

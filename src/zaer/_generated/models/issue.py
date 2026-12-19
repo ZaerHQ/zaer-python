@@ -76,6 +76,8 @@ class Issue:
             was_this_right (None | Unset | WasThisRight):
             experimental (bool | Unset): A newer check still being tuned found it alone: treat it as a hint. Never in the
                 score, the counts or the top issues; `note` says so. Default: False.
+            quick_check (bool | Unset): It comes from the Quick check, Zaer's own walk before the visitors, on a page no
+                visitor reached. Never in the counts or the top issues. Default: False.
      """
 
     id: str
@@ -110,6 +112,7 @@ class Issue:
     check: FixPreview | None | Unset = UNSET
     was_this_right: None | Unset | WasThisRight = UNSET
     experimental: bool | Unset = False
+    quick_check: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -271,6 +274,8 @@ class Issue:
 
         experimental = self.experimental
 
+        quick_check = self.quick_check
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -316,6 +321,8 @@ class Issue:
             field_dict["was_this_right"] = was_this_right
         if experimental is not UNSET:
             field_dict["experimental"] = experimental
+        if quick_check is not UNSET:
+            field_dict["quick_check"] = quick_check
 
         return field_dict
 
@@ -622,6 +629,8 @@ class Issue:
 
         experimental = d.pop("experimental", UNSET)
 
+        quick_check = d.pop("quick_check", UNSET)
+
         issue = cls(
             id=id,
             group=group,
@@ -655,6 +664,7 @@ class Issue:
             check=check,
             was_this_right=was_this_right,
             experimental=experimental,
+            quick_check=quick_check,
         )
 
 
