@@ -96,7 +96,9 @@ class Zaer:
         timeout: float = 65.0,
         retries: int = RETRIES,
     ) -> None:
-        headers = {"Authorization": f"Bearer {_key(api_key)}", "User-Agent": f"zaer-python/{VERSION}"}
+        # Not one of the HTTP client's own headers: those go to a picture's link too, and the key must not.
+        self._authorization = f"Bearer {_key(api_key)}"
+        headers = {"User-Agent": f"zaer-python/{VERSION}"}
         self._http = httpx.Client(base_url=base_url, transport=transport, timeout=timeout, headers=headers)
         self._retries = retries
         self.account = Account(self)
@@ -115,7 +117,9 @@ class Zaer:
         **ids: str,
     ) -> Any:
         """One call, tried again on a dropped connection, a 429 or a 502, 503, 504, with the same key."""
-        headers = {"Idempotency-Key": str(uuid4())} if idempotent else {}
+        headers = {"Authorization": self._authorization}
+        if idempotent:
+            headers["Idempotency-Key"] = str(uuid4())
         url = path_of(path, **ids)
         for attempt in range(self._retries + 1):
             last = attempt == self._retries
@@ -416,7 +420,7 @@ class Pictures:
         return Upload.from_dict(self._c.request("POST", "/v1/uploads", body=body, idempotent=True))
 
     def send(self, upload: Upload, content: bytes) -> None:
-        """One PUT of the file to the upload's address, with its headers."""
+        """One PUT of the file to the upload's address, with its headers. Your key is never sent there."""
         headers = dict(upload.put_headers.to_dict()) if hasattr(upload.put_headers, "to_dict") else {}
         response = self._c._http.put(str(upload.put_url), content=content, headers=headers)
         response.raise_for_status()
