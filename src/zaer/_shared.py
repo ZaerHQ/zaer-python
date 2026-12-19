@@ -14,7 +14,7 @@ EXAMPLE = "example"
 RETRY_STATUS = frozenset({429, 502, 503, 504})
 RETRIES = 2
 WAIT_MOST = 50
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 _EXAMPLE_PREFIXES = {
     "run_id": ("/v1/runs/{run_id}", "/v1/example"),
     "site_id": ("/v1/live/sites/{site_id}", "/v1/example/live"),
